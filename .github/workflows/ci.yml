@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  linux:
+    name: Linux (${{ matrix.cxx }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [ g++, clang++ ]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run native, scalar, and sanitizer suites
+        run: make CXX=${{ matrix.cxx }} test test-scalar test-san
+      - name: Build and test with CMake
+        run: |
+          cmake -S . -B build-cmake -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-cmake
+          ctest --test-dir build-cmake --output-on-failure
+
+  macos:
+    name: macOS Apple Silicon (NEON + Scalar)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run NEON, scalar, sanitizer, and benchmark suites
+        run: make CXX=clang++ test test-scalar test-san bench bench-scalar
