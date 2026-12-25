@@ -3,6 +3,9 @@
 [![CI](https://github.com/0x3rs7777/phys-guardrail/actions/workflows/ci.yml/badge.svg)](https://github.com/0x3rs7777/phys-guardrail/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Standard: C++17](https://img.shields.io/badge/C%2B%2B-17-informational.svg)](include/phys_guardrail/guardrail.hpp)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18697/badge)](https://www.bestpractices.dev/projects/18697)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/0x3rs7777/phys-guardrail/badge)](https://scorecard.dev/viewer/?uri=github.com/0x3rs7777/phys-guardrail)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25627046.svg)](https://doi.org/10.5281/zenodo.25627046)
 
 Zero-dependency, header-only **C++17** numerical guardrails, topology-aware edge strain checks, deterministic quantized state hashing, and malformed-packet validation for real-time physics simulations.
 
