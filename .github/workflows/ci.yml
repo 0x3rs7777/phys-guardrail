@@ -6,6 +6,8 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions: read-all
+
 jobs:
   linux:
     name: Linux (${{ matrix.cxx }})
@@ -14,7 +16,9 @@ jobs:
       matrix:
         cxx: [ g++, clang++ ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Run native, scalar, and sanitizer suites
         run: make CXX=${{ matrix.cxx }} test test-scalar test-san
       - name: Build and test with CMake
@@ -27,6 +31,8 @@ jobs:
     name: macOS Apple Silicon (NEON + Scalar)
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Run NEON, scalar, sanitizer, and benchmark suites
         run: make CXX=clang++ test test-scalar test-san bench bench-scalar
