@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: phys-guardrail
+message: "If you use this software or its technical report, please cite it using the metadata from this file."
+type: software
+version: 0.1.0
+date-released: "2026-12-23"
+commit: 7de7c2bdbe6642c0b1ba65c6ea78950733b5c483
+license: Apache-2.0
+repository-code: "https://github.com/0x3rs7777/phys-guardrail"
+url: "https://0x3rs7777.github.io/verse2lab/"
+# Once Zenodo mints a permanent DOI, uncomment and populate the line below:
+# doi: "10.5281/zenodo.XXXXXXX"
+authors:
+  - family-names: Jiang
+    given-names: Zhuoheng
+    affiliation: Verse2Lab
+    # Once registered, uncomment and populate your ORCID iD:
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+keywords:
+  - "C++17"
+  - "SIMD"
+  - "ARM NEON"
+  - "AVX2"
+  - "physics simulation"
+  - "numerical guardrails"
+  - "determinism"
+  - "fuzzing"
+  - "header-only"
+abstract: >-
+  Zero-dependency, header-only C++17 (ARM NEON, x86 AVX2, and portable scalar)
+  library providing numerical state guardrails (NaN/Inf, AABB bounds, and
+  velocity magnitude checks), topology-aware edge strain validation that
+  respects torn-edge flags, deterministic 64-bit FNV-1a quantized state
+  hashing, and overflow-safe validation of 24-byte little-endian binary physics
+  frame packet headers under a zero-allocation steady-state contract.
