@@ -8,8 +8,7 @@ commit: 7de7c2bdbe6642c0b1ba65c6ea78950733b5c483
 license: Apache-2.0
 repository-code: "https://github.com/0x3rs7777/phys-guardrail"
 url: "https://0x3rs7777.github.io/verse2lab/"
-# Once Zenodo mints a permanent DOI, uncomment and populate the line below:
-# doi: "10.5281/zenodo.XXXXXXX"
+doi: "10.5281/zenodo.25627046"
 authors:
   - family-names: Jiang
     given-names: Zhuoheng
