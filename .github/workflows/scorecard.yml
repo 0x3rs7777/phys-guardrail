@@ -1,16 +1,4 @@
-# OpenSSF Scorecard supply-chain security workflow (DRAFT for v0.1.1).
-#
-# Before merging into .github/workflows/scorecard.yml on GitHub:
-#   1. Confirm the repository is public if `publish_results: true` is kept.
-#      (If the repository is ever private, set `publish_results: false`.)
-#   2. Pin every `uses:` action below to the latest verified 40-character commit
-#      SHA from its official upstream release page, e.g.:
-#        git ls-remote --tags https://github.com/ossf/scorecard-action.git
-#        git ls-remote --tags https://github.com/actions/checkout.git
-#        git ls-remote --tags https://github.com/actions/upload-artifact.git
-#        git ls-remote --tags https://github.com/github/codeql-action.git
-#   3. In GitHub Settings -> Code security, verify Code scanning is available
-#      so `upload-sarif` succeeds cleanly.
+# OpenSSF Scorecard supply-chain security workflow (v0.1.1).
 
 name: Scorecard supply-chain security
 
@@ -43,20 +31,15 @@ jobs:
       id-token: write
       # Required to read repository contents.
       contents: read
-      # Optional: uncomment `actions: read` if Scorecard needs to inspect workflow runs.
-      # actions: read
 
     steps:
       - name: Checkout code
-        # TODO(before merge): replace tag with verified full 40-char commit SHA.
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
       - name: Run analysis
-        # TODO(before merge): replace tag with latest verified v2.x full 40-char commit SHA.
-        # Note: v2.5.0+ is required after the migration from gcr.io to ghcr.io/ossf/scorecard.
-        uses: ossf/scorecard-action@v2.6.0
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
         with:
           results_file: results.sarif
           results_format: sarif
@@ -65,8 +48,7 @@ jobs:
 
       - name: Upload SARIF artifact
         if: ${{ always() }}
-        # TODO(before merge): replace tag with verified full 40-char commit SHA.
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: SARIF file
           path: results.sarif
@@ -74,7 +56,6 @@ jobs:
 
       - name: Upload to code scanning
         if: ${{ always() }}
-        # TODO(before merge): replace tag with verified full 40-char commit SHA.
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
         with:
           sarif_file: results.sarif
