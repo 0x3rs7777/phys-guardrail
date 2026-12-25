@@ -13,8 +13,7 @@ authors:
   - family-names: Jiang
     given-names: Zhuoheng
     affiliation: Verse2Lab
-    # Once registered, uncomment and populate your ORCID iD:
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    orcid: "https://orcid.org/0009-0000-0869-2628"
 keywords:
   - "C++17"
   - "SIMD"
